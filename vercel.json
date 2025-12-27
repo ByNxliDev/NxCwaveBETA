@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/code/:id",
+      "destination": "/code/index.html"
+    }
+  ]
+}
