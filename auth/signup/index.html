@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up | NxCwave</title>
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="stylesheet" href="assets/styles/styles.css" />
+</head>
+<body class="dark-mode">
+
+  <div class="login_form">
+    <form id="signupForm">
+      <h3>Sign Up</h3>
+      
+      <div id="message" style="display: none; padding: 10px; margin-bottom: 15px; border-radius: 5px;"></div>
+      
+      <div class="input_box">
+        <input type="text" id="username" placeholder="Username" required />
+      </div>
+      <div class="input_box">
+        <input type="email" id="email" placeholder="Email address" required />
+      </div>
+      <div class="input_box">
+        <input type="password" id="password" placeholder="Password (min 6 characters)" required minlength="6" />
+      </div>
+      <div class="input_box">
+        <input type="password" id="confirmPassword" placeholder="Confirm Password" required />
+      </div>
+      
+      <button type="submit" id="submitBtn">Sign Up</button>
+      
+      <p class="sign_up">Already have an account? <a href="../login/">Log in</a></p>
+    </form>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="/assets/js/supabase-client.js"></script>
+  <script src="assets/js/auth-signup.js"></script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+body {
+  width: 100%;
+  min-height: 100vh;
+  padding: 20px;
+  display: flex;
+  background-image: url("../img/background.png");
+  background-size: cover;
+  background-position: center;
+  backdrop-filter: blur(5px);
+  justify-content: center;
+  align-items: center;
+}
+
+.login_form {
+  width: 100%;
+  max-width: 420px;
+  background-color: var(--md-sys-color-surface);
+  border-radius: 16px;
+  padding: 48px 40px;
+  border: 1px solid var(--md-sys-color-outline);
+}
+
+.login_form h3 {
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--md-sys-color-on-surface);
+  text-align: center;
+  margin-bottom: 32px;
+  letter-spacing: -0.5px;
+}
+
+.input_box {
+  margin-bottom: 20px;
+}
+
+.input_box input {
+  width: 100%;
+  height: 52px;
+  border: 1px solid var(--md-sys-color-outline);
+  border-radius: 12px;
+  outline: none;
+  background: var(--md-sys-color-surface-variant);
+  font-size: 15px;
+  padding: 0 18px;
+  color: var(--md-sys-color-on-surface);
+  transition: border-color 0.2s ease;
+}
+
+.input_box input::placeholder {
+  color: #666;
+}
+
+.input_box input:focus {
+  border-color: var(--md-sys-color-primary);
+}
+
+button[type="submit"] {
+  width: 100%;
+  height: 52px;
+  border-radius: 12px;
+  border: none;
+  outline: none;
+  background: var(--md-sys-color-primary);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 8px;
+  margin-bottom: 20px;
+  transition: background-color 0.2s ease;
+}
+
+button[type="submit"]:hover {
+  background: var(--md-sys-color-primary-container);
+}
+
+button[type="submit"]:active {
+  transform: scale(0.98);
+}
+
+.login_form > a {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+  color: var(--md-sys-color-primary);
+  font-weight: 500;
+  font-size: 14px;
+  margin-bottom: 24px;
+}
+
+.login_form > a:hover {
+  text-decoration: underline;
+}
+
+.sign_up {
+  text-align: center;
+  font-size: 14px;
+  color: #999;
+  padding-top: 24px;
+  border-top: 1px solid var(--md-sys-color-outline);
+}
+
+.sign_up a {
+  color: var(--md-sys-color-primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.sign_up a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+  .login_form {
+    padding: 36px 28px;
+  }
+
+  .login_form h3 {
+    font-size: 24px;
+  }
+}

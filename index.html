@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NxCwave</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <link rel="stylesheet" href="assets/css/profile-modal.css" />
+    <link rel="stylesheet" href="assets/css/search-autocomplete.css" />
+</head>
+<body class="sidebar-hidden">
+    <div class="container">
+        <header>
+            <nav class="navbar">
+                <div class="nav-section nav-left">
+                    <button class="nav-button menu-button">
+                        <span class="material-symbols-outlined">menu</span>
+                    </button>
+                    <a href="#" class="nav-logo">
+                        <span class="logo-text">NxCwave</span>
+                    </a>
+                </div>
+
+                <div class="nav-section">
+                    <button class="nav-button search-back-button" id="search-back-button">
+                        <span class="material-symbols-outlined">arrow_back</span>
+                    </button>
+                </div>
+
+                <div class="nav-section nav-center">
+                    <form action="#" class="search-form">
+                        <input type="search" placeholder="Search..." class="search-input" />
+                        <button class="search-button">
+                            <span class="material-symbols-outlined">search</span>
+                        </button>
+                    </form>
+                </div>
+
+                <div class="nav-section nav-right">
+                    <button class="nav-button search-button" id="search-button">
+                        <span class="material-symbols-outlined">search</span>
+                    </button>
+                    <button class="nav-button profile-button">
+                        <span class="material-symbols-outlined">account_circle</span>
+                    </button>
+                </div>
+            </nav>
+        </header>
+
+        <main class="main-layout">
+            <div class="screen-overlay"></div>
+
+            <aside class="sidebar">
+                <div class="nav-section nav-left">
+                    <button class="nav-button menu-button">
+                        <span class="material-symbols-outlined">menu</span>
+                    </button>
+                    <a href="#" class="nav-logo">
+                        <span class="logo-text">NxCwave</span>
+                    </a>
+                </div>
+
+                <div class="links-container">
+                    <div class="link-section">
+                        <a href="#" class="link-item">
+                            <span class="material-symbols-outlined">home</span> Home
+                        </a>
+                        <a href="#" class="link-item"  style="display: none;">
+                            <span class="material-symbols-outlined">work</span> Works
+                        </a>
+                    </div>
+                    <div class="section-separator"></div>
+
+                    <div class="link-section" style="display: none;">
+                        <h4 class="section-title">You</h4>
+                        <a href="#" class="link-item">
+                            <span class="material-symbols-outlined">frame_source</span> Your codes
+                        </a>
+                        <a href="#" class="link-item">
+                            <span class="material-symbols-outlined">bookmark</span> Saves
+                        </a>
+                    </div>
+                </div>
+            </aside>
+
+            <div class="content-wrapper">
+                <div class="category-list"  style="display: none;">
+                    <button class="category-button active">All</button>
+                    <button class="category-button">C++</button>
+                </div>
+
+                <div class="video-list">
+                </div>        
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="/assets/js/supabase-client.js"></script>
+    <script src="assets/js/account-supabase.js"></script>
+    <script src="assets/js/load-publications.js"></script>
+    <script src="assets/js/search-autocomplete.js"></script>
+    <script src="assets/js/script.js"></script>
+    
+    
+</body>
+</html>

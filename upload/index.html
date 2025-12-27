@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NxCwave</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+    <link rel="stylesheet" href="../assets/css/style.css" />
+    <link rel="stylesheet" href="../assets/css/profile-modal.css" />
+    <link rel="stylesheet" href="assets/css/upload-style.css" />
+</head>
+
+<body class="sidebar-hidden">
+    <div class="container">
+        <header>
+            <nav class="navbar">
+                <div class="nav-section nav-left">
+                    <button class="nav-button menu-button">
+                        <span class="material-symbols-outlined">menu</span>
+                    </button>
+                    <a href="/" class="nav-logo">
+                        <span class="logo-text">NxCwave</span>
+                    </a>
+                </div>
+
+                <div class="nav-section">
+                    <button class="nav-button search-back-button" id="search-back-button">
+                        <span class="material-symbols-outlined">arrow_back</span>
+                    </button>
+                </div>
+
+                <div class="nav-section nav-right">
+                    <button class="nav-button profile-button">
+                        <span class="material-symbols-outlined">account_circle</span>
+                    </button>
+                </div>
+            </nav>
+        </header>
+
+        <main class="main-layout">
+            <div class="screen-overlay"></div>
+
+            <aside class="sidebar">
+                <div class="nav-section nav-left">
+                    <button class="nav-button menu-button">
+                        <span class="material-symbols-outlined">menu</span>
+                    </button>
+                    <a href="/" class="nav-logo">
+                        <span class="logo-text">NxCwave</span>
+                    </a>
+                </div>
+
+                <div class="links-container">
+                    <div class="link-section">
+                        <a href="/" class="link-item">
+                            <span class="material-symbols-outlined">arrow_back</span>
+                            Back home
+                        </a>
+                    </div>
+                </div>
+            </aside>
+
+            <div class="content-wrapper">
+                <div class="upload-container">
+
+                    <div class="page-content active" data-page="1">
+                        <p class="upload-title">Create your NxtCode</p>
+
+                        <div class="upload-form">
+                            <div class="form-group">
+                                <label for="title">Title</label>
+                                <input type="text" id="title" class="form-input" placeholder="Enter the title">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="description">Description</label>
+                                <textarea id="description" class="form-textarea-small" placeholder="Enter the description"></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="image">Image (16:9)</label>
+                                <div class="image-upload-container">
+                                    <input type="file" id="image" class="form-input-file" accept=".png,.jpeg,.jpg,.bmp">
+                                    <label for="image" class="image-upload-label">
+                                        <span class="material-symbols-outlined">image</span>
+                                        <span class="upload-text">Select image</span>
+                                        <span class="upload-formats">16:9 format - .png, .jpeg, .jpg, .bmp</span>
+                                    </label>
+                                    <div class="image-preview" id="image-preview"></div>
+                                </div>
+                            </div>
+
+                            <div class="page-buttons">
+                                <button type="button" class="next-page-button" data-next="2">Next</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PAGE 2: Language and Code -->
+                    <div class="page-content" data-page="2">
+                        <h1 class="upload-title">Content</h1>
+
+                        <div class="upload-form">
+                            <div class="form-group">
+                                <label>Language</label>
+                                <div class="language-search-container">
+                                    <input type="text" id="language-search" class="form-input" placeholder="Search language..." readonly>
+                                    <span class="dropdown-icon material-symbols-outlined">expand_more</span>
+                                    <div class="language-dropdown" id="language-dropdown"></div>
+                                </div>
+                                <div class="selected-language" id="selected-language"></div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="code">Code</label>
+                                <textarea id="code" class="form-textarea" placeholder="Paste your code here"></textarea>
+                            </div>
+
+                            <div class="page-buttons">
+                                <button type="button" class="prev-page-button" data-prev="1">Previous</button>
+                                <button type="button" class="next-page-button" data-next="3">Next</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PAGE 3: Tags and Links -->
+                    <div class="page-content" data-page="3">
+                        <h1 class="upload-title">Tags and Links</h1>
+
+                        <div class="upload-form">
+                            <div class="form-group">
+                                <label>Add your tags</label>
+                                <div class="tags-search-container">
+                                    <input type="text" id="tag-search" class="form-input" placeholder="Search tags...">
+                                    <div class="tags-dropdown" id="tags-dropdown"></div>
+                                </div>
+                                <div class="selected-tags" id="selected-tags"></div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>External links</label>
+                                <button type="button" class="add-link-button" id="add-link-button">
+                                    <span class="material-symbols-outlined">add</span>
+                                    Add link
+                                </button>
+                                <div class="links-list" id="links-list"></div>
+                            </div>
+
+                            <div class="page-buttons">
+                                <button type="button" class="prev-page-button" data-prev="2">Previous</button>
+                                <button type="button" class="submit-button" id="publish-button">Publish</button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="/assets/js/supabase-client.js"></script>
+    <script src="../assets/js/script.js"></script>
+    <script src="../assets/js/account-supabase.js"></script>
+    <script src="assets/js/upload-main.js"></script>
+</body>
+</html>

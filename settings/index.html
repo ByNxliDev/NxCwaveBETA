@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NxCwave - Settings</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+    <link rel="stylesheet" href="../assets/css/style.css" />
+    <link rel="stylesheet" href="../assets/css/profile-modal.css" />
+    <link rel="stylesheet" href="assets/css/settings-css.css" />
+</head>
+
+<style>
+    .content-wrapper {
+        overflow: hidden;
+    }
+</style>
+
+<body>
+    <div class="container">
+        <header>
+            <nav class="navbar">
+                <div class="nav-section nav-left">
+                    <button class="nav-button menu-button">
+                        <span class="material-symbols-outlined">menu</span>
+                    </button>
+                    <a href="/" class="nav-logo">
+                        <span class="logo-text">NxCwave</span>
+                    </a>
+                </div>
+
+                <div class="nav-section">
+                    <button class="nav-button search-back-button" id="search-back-button">
+                        <span class="material-symbols-outlined">arrow_back</span>
+                    </button>
+                </div>
+
+                <div class="nav-section nav-right">
+                    <button class="nav-button profile-button">
+                        <span class="material-symbols-outlined">account_circle</span>
+                    </button>
+                </div>
+            </nav>
+        </header>
+
+        <main class="main-layout">
+            <div class="content-wrapper">
+                <div class="settings-container">
+                    <aside class="settings-sidebar">
+                        <div class="settings-header">
+                            <h1 class="settings-main-title">Settings</h1>
+                            <p class="settings-subtitle">Manage your preferences</p><br>
+                            <p class="settings-subtitle" style="color: red;">The settings are not working correctly or are not working at all.</p>
+                        </div>
+                        
+                        <nav class="settings-nav">
+                            <button class="settings-nav-item active" data-section="general">
+                                <div class="nav-item-icon">
+                                    <span class="material-symbols-outlined">tune</span>
+                                </div>
+                                <div class="nav-item-text">
+                                    <span class="nav-item-title">General</span>
+                                    <span class="nav-item-desc">App preferences</span>
+                                </div>
+                            </button>
+                            
+                            <button class="settings-nav-item" data-section="profile">
+                                <div class="nav-item-icon">
+                                    <span class="material-symbols-outlined">person</span>
+                                </div>
+                                <div class="nav-item-text">
+                                    <span class="nav-item-title">Profile</span>
+                                    <span class="nav-item-desc">Your information</span>
+                                </div>
+                            </button>
+                            
+                            <button class="settings-nav-item" data-section="privacy"  style="display: none;">
+                                <div class="nav-item-icon">
+                                    <span class="material-symbols-outlined">lock</span>
+                                </div>
+                                <div class="nav-item-text">
+                                    <span class="nav-item-title">Privacy</span>
+                                    <span class="nav-item-desc">Security settings</span>
+                                </div>
+                            </button>
+                            
+                            <button class="settings-nav-item" data-section="notifications"  style="display: none;">
+                                <div class="nav-item-icon">
+                                    <span class="material-symbols-outlined">notifications</span>
+                                </div>
+                                <div class="nav-item-text">
+                                    <span class="nav-item-title">Notifications</span>
+                                    <span class="nav-item-desc">Alert preferences</span>
+                                </div>
+                            </button>
+                            
+                            <button class="settings-nav-item" data-section="help">
+                                <div class="nav-item-icon">
+                                    <span class="material-symbols-outlined">help</span>
+                                </div>
+                                <div class="nav-item-text">
+                                    <span class="nav-item-title">Help</span>
+                                    <span class="nav-item-desc">Support center</span>
+                                </div>
+                            </button>
+                        </nav>
+                    </aside>
+
+                    <main class="settings-content">
+                        <section class="settings-section active" id="general">
+                            <div class="section-header">
+                                <h2 class="section-title">General Settings</h2>
+                                <p class="section-description">Customize your app experience</p>
+                            </div>
+                            
+                            <div class="settings-group">
+                                <h3 class="group-title">Appearance</h3>
+                                
+                                <div class="setting-item">
+                                    <div class="setting-info">
+                                        <label class="setting-label">Theme</label>
+                                        <span class="setting-description">Choose your preferred color scheme</span>
+                                    </div>
+                                    <div class="setting-control">
+                                        <select class="setting-select">
+                                            <option value="auto">Auto</option>
+                                            <option value="light">Light</option>
+                                            <option value="dark">Dark</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="settings-group" style="display: none;">
+                                <h3 class="group-title">Display</h3>
+                                
+                                <div class="setting-item">
+                                    <div class="setting-info">
+                                        <label class="setting-label">Compact mode</label>
+                                        <span class="setting-description">Reduce spacing between elements</span>
+                                    </div>
+                                    <div class="setting-control">
+                                        <label class="setting-toggle">
+                                            <input type="checkbox">
+                                            <span class="toggle-slider"></span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="setting-item">
+                                    <div class="setting-info">
+                                        <label class="setting-label">Show animations</label>
+                                        <span class="setting-description">Enable interface animations</span>
+                                    </div>
+                                    <div class="setting-control">
+                                        <label class="setting-toggle">
+                                            <input type="checkbox" checked>
+                                            <span class="toggle-slider"></span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="settings-section" id="profile">
+                            <div class="section-header">
+                                <h2 class="section-title">Profile Settings</h2>
+                                <p class="section-description">Manage your personal information</p>
+                            </div>
+                            
+                            <div class="settings-group">
+                                <h3 class="group-title">Basic Information</h3>
+                                
+                                <div class="setting-item">
+                                    <div class="setting-info">
+                                        <label class="setting-label">Username</label>
+                                        <span class="setting-description">Your display name on the platform</span>
+                                    </div>
+                                    <div class="setting-control">
+                                        <input type="text" class="setting-input" placeholder="Enter your username">
+                                    </div>
+                                </div>
+
+                                <div class="setting-item">
+                                    <div class="setting-info">
+                                        <label class="setting-label">Bio</label>
+                                        <span class="setting-description">Tell us about yourself</span>
+                                    </div>
+                                    <div class="setting-control">
+                                        <textarea class="setting-textarea" placeholder="Write your bio"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="settings-group" style="display: none;">
+                                <h3 class="group-title">Account Actions</h3>
+                                
+                                <div class="setting-item">
+                                    <div class="setting-info">
+                                        <label class="setting-label">Change password</label>
+                                        <span class="setting-description">Update your account password</span>
+                                    </div>
+                                    <div class="setting-control">
+                                        <button class="setting-button">Change</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="settings-section" id="privacy">
+                            <div class="section-header">
+                                <h2 class="section-title">Privacy & Security</h2>
+                                <p class="section-description">Control your privacy settings</p>
+                            </div>
+                            
+                            <div class="settings-group">
+                                <h3 class="group-title">Privacy Options</h3>
+                                
+                                <div class="setting-item">
+                                    <div class="setting-info">
+                                        <label class="setting-label">Public profile</label>
+                                        <span class="setting-description">Allow others to view your profile</span>
+                                    </div>
+                                    <div class="setting-control">
+                                        <label class="setting-toggle">
+                                            <input type="checkbox" checked>
+                                            <span class="toggle-slider"></span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="setting-item">
+                                    <div class="setting-info">
+                                        <label class="setting-label">Show activity status</label>
+                                        <span class="setting-description">Display your last activity time</span>
+                                    </div>
+                                    <div class="setting-control">
+                                        <label class="setting-toggle">
+                                            <input type="checkbox">
+                                            <span class="toggle-slider"></span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="setting-item">
+                                    <div class="setting-info">
+                                        <label class="setting-label">Data collection</label>
+                                        <span class="setting-description">Allow anonymous usage analytics</span>
+                                    </div>
+                                    <div class="setting-control">
+                                        <label class="setting-toggle">
+                                            <input type="checkbox" checked>
+                                            <span class="toggle-slider"></span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="settings-group">
+                                <h3 class="group-title">Security</h3>
+                                
+                                <div class="setting-item">
+                                    <div class="setting-info">
+                                        <label class="setting-label">Blocked users</label>
+                                        <span class="setting-description">Manage your blocked list</span>
+                                    </div>
+                                    <div class="setting-control">
+                                        <button class="setting-button">Manage</button>
+                                    </div>
+                                </div>
+
+                                <div class="setting-item">
+                                    <div class="setting-info">
+                                        <label class="setting-label">Two-factor authentication</label>
+                                        <span class="setting-description">Add extra security layer</span>
+                                    </div>
+                                    <div class="setting-control">
+                                        <button class="setting-button">Enable</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="settings-section" id="notifications">
+                            <div class="section-header">
+                                <h2 class="section-title">Notification Settings</h2>
+                                <p class="section-description">Choose what alerts you receive</p>
+                            </div>
+                            
+                            <div class="settings-group">
+                                <h3 class="group-title">Push Notifications</h3>
+                                
+                                <div class="setting-item">
+                                    <div class="setting-info">
+                                        <label class="setting-label">Enable notifications</label>
+                                        <span class="setting-description">Receive app notifications</span>
+                                    </div>
+                                    <div class="setting-control">
+                                        <label class="setting-toggle">
+                                            <input type="checkbox" checked>
+                                            <span class="toggle-slider"></span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="setting-item">
+                                    <div class="setting-info">
+                                        <label class="setting-label">Sound effects</label>
+                                        <span class="setting-description">Play notification sounds</span>
+                                    </div>
+                                    <div class="setting-control">
+                                        <label class="setting-toggle">
+                                            <input type="checkbox" checked>
+                                            <span class="toggle-slider"></span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="settings-group">
+                                <h3 class="group-title">Email Notifications</h3>
+                                
+                                <div class="setting-item">
+                                    <div class="setting-info">
+                                        <label class="setting-label">Email updates</label>
+                                        <span class="setting-description">Receive updates via email</span>
+                                    </div>
+                                    <div class="setting-control">
+                                        <label class="setting-toggle">
+                                            <input type="checkbox">
+                                            <span class="toggle-slider"></span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="setting-item">
+                                    <div class="setting-info">
+                                        <label class="setting-label">Marketing emails</label>
+                                        <span class="setting-description">Receive promotional content</span>
+                                    </div>
+                                    <div class="setting-control">
+                                        <label class="setting-toggle">
+                                            <input type="checkbox">
+                                            <span class="toggle-slider"></span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="settings-section" id="help">
+                            <div class="section-header">
+                                <h2 class="section-title">Help & Support</h2>
+                                <p class="section-description">Get assistance and information</p>
+                            </div>
+                            
+                            <div class="settings-group">
+                                <h3 class="group-title">Resources</h3>
+                                
+                                <div class="setting-item">
+                                    <div class="setting-info">
+                                        <label class="setting-label">Help center</label>
+                                        <span class="setting-description">FAQs and guides</span>
+                                    </div>
+                                    <div class="setting-control">
+                                        <button class="setting-button">Visit</button>
+                                    </div>
+                                </div>
+
+                                <div class="setting-item">
+                                    <div class="setting-info">
+                                        <label class="setting-label">Contact support</label>
+                                        <span class="setting-description">Send message to support team</span>
+                                    </div>
+                                    <div class="setting-control">
+                                        <button class="setting-button">Contact</button>
+                                    </div>
+                                </div>
+
+                                <div class="setting-item">
+                                    <div class="setting-info">
+                                        <label class="setting-label">Report an issue</label>
+                                        <span class="setting-description">Submit bug reports</span>
+                                    </div>
+                                    <div class="setting-control">
+                                        <button class="setting-button">Report</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="settings-group">
+                                <h3 class="group-title">Information</h3>
+                                
+                                <div class="setting-item">
+                                    <div class="setting-info">
+                                        <label class="setting-label">Version</label>
+                                        <span class="setting-description">NxCwave v0.1.0 beta</span>
+                                    </div>
+                                </div>
+
+                                <div class="setting-item">
+                                    <div class="setting-info">
+                                        <label class="setting-label">Terms of service</label>
+                                        <span class="setting-description">Read our terms and conditions</span>
+                                    </div>
+                                    <div class="setting-control">
+                                        <button class="setting-button">View</button>
+                                    </div>
+                                </div>
+
+                                <div class="setting-item">
+                                    <div class="setting-info">
+                                        <label class="setting-label">Privacy policy</label>
+                                        <span class="setting-description">How we handle your data</span>
+                                    </div>
+                                    <div class="setting-control">
+                                        <button class="setting-button">View</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                    </main>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="/assets/js/supabase-client.js"></script>
+    <script src="../assets/js/script.js"></script>
+    <script src="../assets/js/account-supabase.js"></script>
+    <script src="assets/js/settings-main.js"></script>
+</body>
+</html>
